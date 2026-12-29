@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us</title>
+
+    <!-- Google reCAPTCHA -->
+    <script src="https://www.google.com/recaptcha/api.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .contact-container {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #ffffff;
+            border-top: 5px solid #006EB6;
+            padding: 46px 25px 50px;
+        }
+
+        .contact-container h1 {
+            color: #006EB6;
+            font-size: 38px;
+            font-weight: 500;
+            margin: 0 0 28px 0;
+        }
+
+        .contact-container h3 {
+            color: #006EB6;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 14px 0;
+        }
+
+        .contact-form {
+            width: 100%;
+            max-width: 542px;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form input[type="tel"],
+        .contact-form textarea {
+            display: block;
+            width: 100%;
+            border: 1px solid #c2c2c2;
+            border-radius: 20px;
+            background-color: #ffffff;
+            padding: 8px 10px;
+            margin-bottom: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #333333;
+            outline: none;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form input[type="tel"] {
+            height: 30px;
+        }
+
+        .contact-form textarea {
+            height: 146px;
+            resize: none;
+            border-radius: 23px;
+            padding-top: 12px;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #888888;
+            opacity: 1;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #006EB6;
+        }
+
+        /* Google reCAPTCHA */
+        .captcha-container {
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        .submit-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact-form input[type="submit"] {
+            width: 108px;
+            height: 36px;
+            border: none;
+            border-radius: 22px;
+            background-color: #0075B5;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .contact-form input[type="submit"]:hover {
+            background-color: #005F98;
+        }
+
+        @media (max-width: 600px) {
+            .contact-container {
+                padding: 35px 20px 40px;
+            }
+
+            .contact-container h1 {
+                font-size: 32px;
+            }
+
+            .contact-form {
+                max-width: 100%;
+            }
+
+            .captcha-container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contact-container">
+
+        <h1>Contact Us</h1>
+
+        <h3>Send Us A Message</h3>
+
+        <form
+            class="contact-form"
+            action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DkJ000000Egyf"
+            method="POST"
+            onsubmit="return prepareContactForm();"
+        >
+
+            <!-- Salesforce reCAPTCHA Settings -->
+            <input
+                type="hidden"
+                name="captcha_settings"
+                value='{"keyname":"PescatechRecaptcha","fallback":"true","orgId":"00DkJ000000Egyf","ts":""}'
+            >
+
+            <!-- Salesforce Configuration -->
+            <input type="hidden" name="oid" value="00DkJ000000Egyf">
+
+            <input
+                type="hidden"
+                name="retURL"
+                value="http://pescatech.co.za/contact-us"
+            >
+
+            <!-- Full Name -->
+            <input
+                type="text"
+                id="full_name"
+                placeholder="Full Name"
+                maxlength="121"
+                required
+            >
+
+            <!-- Salesforce First Name and Last Name -->
+            <input type="hidden" id="first_name" name="first_name">
+            <input type="hidden" id="last_name" name="last_name">
+
+            <!-- Company Name -->
+            <input
+                type="text"
+                id="company"
+                name="company"
+                placeholder="Company Name"
+                maxlength="40"
+                required
+            >
+
+            <!-- Email -->
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Email"
+                maxlength="80"
+                required
+            >
+
+            <!-- Phone -->
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="Phone Number"
+                maxlength="40"
+            >
+
+            <!-- Comments -->
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Comments"
+            ></textarea>
+
+            <!-- Lead Source -->
+            <input
+                type="hidden"
+                id="lead_source"
+                name="lead_source"
+                value="Web"
+            >
+
+            <!-- Google reCAPTCHA Checkbox -->
+            <div class="captcha-container">
+                <div
+                    class="g-recaptcha"
+                    data-sitekey="6LfTulMuAAAAAIksJagUFbB0t-ewcuxAu74fI5UU">
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-container">
+                <input type="submit" name="submit" value="Submit">
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Salesforce reCAPTCHA Timestamp
+        function timestamp() {
+
+            var response = document.getElementById("g-recaptcha-response");
+
+            if (response == null || response.value.trim() == "") {
+
+                var elems = JSON.parse(
+                    document.getElementsByName("captcha_settings")[0].value
+                );
+
+                elems["ts"] = JSON.stringify(new Date().getTime());
+
+                document.getElementsByName("captcha_settings")[0].value =
+                    JSON.stringify(elems);
+            }
+        }
+
+        setInterval(timestamp, 500);
+
+
+        // Split Full Name into First Name and Last Name
+        function prepareContactForm() {
+
+            const fullName = document
+                .getElementById("full_name")
+                .value.trim();
+
+            const nameParts = fullName.split(/\s+/);
+
+            document.getElementById("first_name").value =
+                nameParts.length > 1 ? nameParts.shift() : "";
+
+            document.getElementById("last_name").value =
+                nameParts.join(" ") || fullName;
+
+            // Prevent submission if CAPTCHA is not completed
+            if (typeof grecaptcha === "undefined" ||
+                !grecaptcha.getResponse()) {
+
+                alert("Please complete the reCAPTCHA verification.");
+
+                return false;
+            }
+
+            return true;
+        }
+
+    </script>
+
+</body>
+</html>
